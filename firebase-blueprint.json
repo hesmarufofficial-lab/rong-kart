@@ -1,0 +1,225 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A new or used product sold on Rong Kart with up to 4 photos and optional discount pricing.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Display name of the product (1-120 chars)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed product description (1-2000 chars)."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["NEW", "USED"],
+          "description": "Product condition category."
+        },
+        "price": {
+          "type": "number",
+          "description": "Regular product price (> 0)."
+        },
+        "discountPrice": {
+          "type": "number",
+          "description": "Optional discounted price (> 0 and < price)."
+        },
+        "photos": {
+          "type": "array",
+          "description": "List of 1 to 4 product photo URLs, bundled asset keys, or compressed JPEG data URIs."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ACTIVE"],
+          "description": "Catalog visibility status."
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "UID of the admin who created the product."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["name", "description", "category", "price", "photos", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "An item in a customer's shopping cart.",
+      "type": "object",
+      "properties": {
+        "productId": {
+          "type": "string",
+          "description": "ID of the referenced product."
+        },
+        "productName": {
+          "type": "string",
+          "description": "Snapshot of product name."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["NEW", "USED"],
+          "description": "Product category."
+        },
+        "unitPrice": {
+          "type": "number",
+          "description": "Effective unit price (discountPrice if present, else price)."
+        },
+        "originalPrice": {
+          "type": "number",
+          "description": "Original regular price."
+        },
+        "photo": {
+          "type": "string",
+          "description": "Primary product photo."
+        },
+        "quantity": {
+          "type": "integer",
+          "description": "Item quantity (1-99)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["productId", "productName", "category", "unitPrice", "originalPrice", "photo", "quantity", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order placed in-app or via WhatsApp.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated customer UID."
+        },
+        "userEmail": {
+          "type": "string",
+          "description": "Optional authenticated customer email."
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Customer full name."
+        },
+        "customerPhone": {
+          "type": "string",
+          "description": "Customer phone number."
+        },
+        "deliveryAddress": {
+          "type": "string",
+          "description": "Customer delivery address."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional delivery instructions."
+        },
+        "items": {
+          "type": "array",
+          "description": "Line items included in the order."
+        },
+        "subtotal": {
+          "type": "number",
+          "description": "Original price subtotal."
+        },
+        "totalDiscount": {
+          "type": "number",
+          "description": "Total savings from discount prices."
+        },
+        "totalPrice": {
+          "type": "number",
+          "description": "Final payable total."
+        },
+        "orderChannel": {
+          "type": "string",
+          "enum": ["APP", "WHATSAPP"],
+          "description": "Channel used to place the order."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PENDING", "CONFIRMED", "SHIPPED", "DELIVERED", "CANCELLED"],
+          "description": "Order fulfillment status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "customerName", "customerPhone", "deliveryAddress", "items", "subtotal", "totalDiscount", "totalPrice", "orderChannel", "status", "createdAt", "updatedAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Storefront configuration including merchant WhatsApp phone number.",
+      "type": "object",
+      "properties": {
+        "whatsappNumber": {
+          "type": "string",
+          "description": "Merchant WhatsApp phone number with country code."
+        },
+        "storeName": {
+          "type": "string",
+          "description": "Display store name."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["whatsappNumber", "storeName", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Marker document granting admin privileges to a UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "Admin email address."
+        }
+      }
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Shared catalog of New and Used products."
+    },
+    "/users/{userId}/cart/{productId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "Per-user shopping cart items."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders viewable by order owner and admins."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Storefront settings document at /settings/store."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Server/console-managed admin allowlist."
+    }
+  }
+}

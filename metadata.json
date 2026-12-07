@@ -1,0 +1,6 @@
+{
+  "name": "Rong Kart",
+  "description": "Colorful e-commerce shopping app for new and used products with search, cart, WhatsApp checkout, and admin catalog & order management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
