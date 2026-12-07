@@ -1,4 +1,3 @@
-
 name: Build Rong Kart APK
 
 on:
@@ -19,12 +18,6 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Accept Android SDK Licenses
-        run: yes | sdkmanager --licenses
 
       - name: Build APK
         run: |
