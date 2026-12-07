@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "445564124200",
+    "project_id": "rong-kart",
+    "storage_bucket": "rong-kart.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:445564124200:android:84401a3fd14dcd0eac091d",
+        "android_client_info": {
+          "package_name": "com.aistudio.rongkart.xmwqbz"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA1Hq66U4mxkli8RP9shMpoHUtjXFZdU1k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
